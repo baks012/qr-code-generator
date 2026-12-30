@@ -69,9 +69,8 @@ function applyLang(l) {
   $$('[data-i18n-aria]').forEach(el => { const k = d[el.dataset.i18nAria]; if (k) el.setAttribute('aria-label', k); });
   $$('#langBtn [data-l]').forEach(s => s.classList.toggle('on', s.dataset.l === lang));
   document.title = d.meta_title;
-  const svg = $('#qrBox svg');
-  if (svg) svg.setAttribute('aria-label', d.aria_qr);
   store.set('qr_lang', lang);
+  sync(); // rafraîchit l'aperçu, l'aria-label du QR et le message de statut dans la bonne langue
 }
 
 function initLang() {
