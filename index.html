@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Générateur de QR Code — Sory.dev</title>
+  <meta name="description" content="Créez un QR code personnalisé gratuitement : aperçu instantané, téléchargement PNG et SVG, 100 % local dans votre navigateur.">
+  <meta name="theme-color" content="#f6f2ee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Générateur de QR Code — Sory.dev">
+  <meta property="og:description" content="Créez un QR code personnalisé gratuitement : aperçu instantané, téléchargement PNG et SVG, 100 % local dans votre navigateur.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231c1b1e'/%3E%3Cg fill='%23f2e6dc'%3E%3Crect x='4' y='4' width='7' height='7' rx='1'/%3E%3Crect x='6' y='6' width='3' height='3' fill='%231c1b1e'/%3E%3Crect x='13' y='4' width='7' height='7' rx='1'/%3E%3Crect x='15' y='6' width='3' height='3' fill='%231c1b1e'/%3E%3Crect x='4' y='13' width='7' height='7' rx='1'/%3E%3Crect x='6' y='15' width='3' height='3' fill='%231c1b1e'/%3E%3Crect x='13' y='13' width='3' height='3'/%3E%3Crect x='17' y='17' width='3' height='3'/%3E%3Crect x='13' y='17' width='3' height='3'/%3E%3Crect x='17' y='13' width='3' height='3'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <a class="brand" href="https://sory-bakayoko.vercel.app/" target="_blank" rel="noopener" aria-label="Sory.dev">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="1.5"/><rect x="5" y="5" width="2" height="2"/><rect x="14" y="2" width="8" height="8" rx="1.5"/><rect x="17" y="5" width="2" height="2"/><rect x="2" y="14" width="8" height="8" rx="1.5"/><rect x="5" y="17" width="2" height="2"/><rect class="fill" x="14" y="14" width="3" height="3"/><rect x="19" y="19" width="3" height="3"/><rect x="14" y="19" width="3" height="3"/><rect x="19" y="14" width="3" height="3"/></svg>
+      <span>QR<span class="accent">.dev</span></span>
+    </a>
+    <button id="langBtn" class="lang" type="button" aria-label="Langue" data-i18n-aria="aria_lang">
+      <span data-l="fr">FR</span><span class="sep">|</span><span data-l="en">EN</span>
+    </button>
+  </header>
+
+  <main class="card">
+    <div class="intro">
+      <p class="eyebrow" data-i18n="eyebrow">Gratuit · Sans inscription · 100 % local</p>
+      <h1 data-i18n="title">Générateur de QR Code</h1>
+      <p class="sub" data-i18n="subtitle">Collez un lien ou saisissez un texte&nbsp;: votre QR code se crée instantanément, directement dans votre navigateur.</p>
+    </div>
+
+    <div class="workspace">
+      <div class="controls">
+        <div class="field">
+          <label for="qrInput" data-i18n="label">Lien ou texte</label>
+          <div class="input-wrap">
+            <textarea id="qrInput" rows="3" placeholder="https://exemple.com" spellcheck="false" autocomplete="off" data-i18n-ph="placeholder"></textarea>
+            <button id="clearBtn" class="clear" type="button" hidden aria-label="Effacer" data-i18n-aria="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+        </div>
+
+        <div class="options">
+          <div class="field">
+            <label for="ecc" data-i18n="ecc">Correction d'erreur</label>
+            <select id="ecc">
+              <option value="L" data-i18n="ecc_l">Faible (7 %)</option>
+              <option value="M" selected data-i18n="ecc_m">Standard (15 %)</option>
+              <option value="Q" data-i18n="ecc_q">Élevée (25 %)</option>
+              <option value="H" data-i18n="ecc_h">Maximale (30 %)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fg" data-i18n="fg">Couleur du code</label>
+            <input type="color" id="fg" value="#111827">
+          </div>
+          <div class="field">
+            <label for="bg" data-i18n="bg">Couleur de fond</label>
+            <input type="color" id="bg" value="#FFFFFF">
+          </div>
+        </div>
+        <p id="hint" class="hint" hidden data-i18n="hint_contrast">Contraste faible : le QR code risque d'être difficile à scanner.</p>
+      </div>
+
+      <div class="result">
+        <div class="preview" id="preview">
+          <div class="empty" id="emptyState">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="5.5" y="5.5" width="2" height="2"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="16.5" y="5.5" width="2" height="2"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="5.5" y="16.5" width="2" height="2"/><rect class="fill" x="14" y="14" width="2.5" height="2.5"/><rect class="fill" x="18.5" y="18.5" width="2.5" height="2.5"/><rect class="fill" x="14" y="18.5" width="2.5" height="2.5"/><rect class="fill" x="18.5" y="14" width="2.5" height="2.5"/></svg>
+            <p data-i18n="empty">Votre QR code apparaîtra ici</p>
+          </div>
+          <div class="qr-box" id="qrBox" hidden></div>
+        </div>
+        <div class="downloads">
+          <button id="pngBtn" class="btn primary" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg><span data-i18n="dl_png">Télécharger PNG</span></button>
+          <button id="svgBtn" class="btn" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg><span data-i18n="dl_svg">SVG</span></button>
+          <button id="copyBtn" class="btn icon" type="button" disabled aria-label="Copier l'image" data-i18n-aria="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="foot_privacy">Vos données restent sur votre appareil.</span>
+    <span><span data-i18n="foot_by">Créé par</span> <a href="https://sory-bakayoko.vercel.app/" target="_blank" rel="noopener">Sory Bakayoko</a></span>
+  </footer>
+</div>
+<script src="vendor/qrcode.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
